@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Hägele’s (3,3) refined BMV lower bound in all dimensions"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-11-27"
+version: "2"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/hagele-2026-refined-bmv-33-all-dimensions?version=2"
+license: "CC-BY-4.0"

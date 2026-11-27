@@ -1,0 +1,15 @@
+{
+  "id": "hagele-2026-refined-bmv-33-all-dimensions",
+  "revision": 2,
+  "problem_ids": ["hagele-2026-refined-bmv-33-all-dimensions", "hagele-2026-refined-bmv-33-dimension-four"],
+  "topic": "The refined Bessis–Moussa–Villani lower bound for three letters of each kind in all finite dimensions",
+  "title": "Hägele’s (3,3) refined BMV lower bound in all dimensions",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We extend Hägele’s three-dimensional theorem to answer the (3,3) question in his preprint of 29 October 2026, arXiv:2611.00129v1, Eq. (1), p. 2, and §7(iii), p. 8: the mean trace of the twenty words with three letters exp(H) and three letters exp(K) is at least Tr exp(3H+3K) for complex Hermitian matrices H,K of any common finite size. A rank-one and Cauchy-kernel decomposition proves the stronger trace-power bound and shows that equality in either bound requires commutation.",
+  "summary": "RefinedBMV.L33_all and RefinedBMV.E33_all prove the all-dimensional exponential and trace-power lower bounds at counts (3,3). Written corollaries characterize equality, cover all counts of total at most six for the exponential lower bound, and give the trace-power bound at counts (n,3) when the first matrix has at most two distinct eigenvalues. The same argument gives a cubic reproof of special cases of Dinh, Le and Vuong’s pinching theorem.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/ee3136ea14512eb56a1e169b81bde36d0604d782/D5/S3/Quantum/Analysis/RefinedBMVLowerBound.lean#L127"
+}

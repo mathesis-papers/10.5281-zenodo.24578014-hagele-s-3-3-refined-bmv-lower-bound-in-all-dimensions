@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Haegele's (3,3) refined BMV lower bound in all dimensions},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Matrix trace inequalities; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\title{H\"agele's $(3,3)$ refined BMV lower bound in all dimensions}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend H\"agele's three-dimensional theorem to answer the $(3,3)$ question
+in his preprint of 29 October 2026, arXiv:2611.00129v1
+\cite[Eq. (1), p.~2, and \S7(iii), p.~8]{hagele}: the mean trace of the twenty words
+with three letters $e^H$ and three letters $e^K$ is at least
+$\Tr e^{3H+3K}$ for complex Hermitian matrices $H,K$ of any common finite
+size. A rank-one and Cauchy-kernel decomposition proves the stronger
+trace-power bound and shows that equality in either bound requires commutation.
+\end{abstract}
+
+\section{The lower bound}
+For square matrices $A,B$ of the same size, set
+\[
+ M(A,B)=\frac{1}{20}[t^3]\Tr(A+tB)^6.
+\]
+Here $[t^3]$ extracts the coefficient of $t^3$, so $M$ is H\"agele's $A_{3,3}$.
+For Hermitian $A,B$, reversing a word conjugates its trace and permutes the
+words, so $M$ is real. The trace of $(AB)^3$ is also real, since the reversed
+alternating word is a cyclic rotation.
+
+\begin{theorem}\label{thm:main}
+For positive semidefinite complex matrices $A,B$ of any common finite size,
+\begin{equation}\label{eq:power}
+ M(A,B)\ge \Tr\bigl((AB)^3\bigr).
+\end{equation}
+Consequently, for all Hermitian $H,K$ of any common finite size,
+\begin{equation}\label{eq:exp}
+ M(e^H,e^K)\ge \Tr e^{3H+3K}.
+\end{equation}
+\end{theorem}
+
+The exponential inequality is the normalized lower bound discussed in
+Open Quantum Problems, Problem 40 \cite{oqp}, at counts $(3,3)$.
+The displayed Eq.~(1) there uses a coefficient rather than a word average;
+here we use H\"agele's normalization by $\binom{6}{3}$.
+For example, two scalar identities give coefficient $20$ but mean $1$.
+H\"agele proved these bounds up to dimension three
+\cite[Theorems 1 and 2]{hagele}. His argument for three letters of the second
+kind uses the fact that an edge of the three-index graph lies in just one
+triangle. The argument below sums over all closed walks, without restricting
+how many triangles share an edge.
+
+\subsection{Expansion in an eigenbasis}
+By simultaneous unitary conjugation we can take $A=\operatorname{diag}(a_i)$
+with $a_i\ge0$. Mark one of the three occurrences of $B$ in each word on a
+circle of six labeled positions. Starting just after the marked $B$, the
+word has the form $A^pBA^qBA^rB$, with $p+q+r=3$ and $p,q,r\ge0$. Each
+triple occurs once for each of six positions of the marked $B$. Cyclicity
+of trace therefore gives
+\[
+ 10M(A,B)=\sum_{p+q+r=3}\Tr(A^pBA^qBA^rB).
+\]
+With $C_{ijk}=B_{ij}B_{jk}B_{ki}$ and
+$D(x,y,z)=\sum_{p+q+r=3}x^py^qz^r-10xyz$, this gives
+\begin{equation}\label{eq:defect}
+ 10\bigl(M(A,B)-\Tr((AB)^3)\bigr)=\sum_{i,j,k}C_{ijk}D(a_i,a_j,a_k).
+\end{equation}
+
+\subsection{A positive matrix at each eigenvalue}
+It suffices to treat $a_i>0$: replace $A$ by $A+\epsilon I$ and pass
+to $\epsilon\downarrow0$ in the polynomial traces. For $x,y,z>0$ let
+\[
+ c(x,y,z)=\frac{2(xy+yz+zx)}{(x+y)(y+z)(z+x)},\qquad
+ G_x(y,z)=x+2(y+z)-c(x,y,z)(y-z)^2.
+\]
+Then
+\begin{equation}\label{eq:cyclic}
+ D(x,y,z)=\sum_{\mathrm{cyc}}(y-x)(z-x)G_x(y,z),
+\end{equation}
+where the sum uses $(x,y,z),(y,z,x),(z,x,y)$. The contributions
+from $c$ cancel: after factoring $(x-y)(y-z)(z-x)$, the remaining
+factor is proportional to $(y-z)+(z-x)+(x-y)=0$. Expanding the polynomial
+part gives $x^3+y^3+z^3+\sum_{u\ne v}u^2v-9xyz$, where the sum is over
+ordered distinct positions in $(x,y,z)$; this is $D$.
+
+For a fixed $x>0$ the kernel satisfies
+\begin{equation}\label{eq:cauchy}
+ G_x(y,z)=x\frac{x+3y}{x+y}\frac{x+3z}{x+z}
+  +\frac{8}{y+z}\frac{y^2}{x+y}\frac{z^2}{x+z}.
+\end{equation}
+In fact, multiplying the difference of the left side and the
+rank-one term by $(x+y)(x+z)(y+z)$ gives
+\begin{align*}
+ & (y+z)\bigl((x+2y+2z)(x+y)(x+z)-x(x+3y)(x+3z)\bigr)\\
+ &\qquad{}-2(xy+yz+zx)(y-z)^2=8y^2z^2.
+\end{align*}
+The matrix $(G_x(a_j,a_k))_{jk}$ is positive semidefinite: the first
+term of \eqref{eq:cauchy} is a real rank-one Gram matrix, and the second
+is a diagonally scaled Gram matrix with entries
+$(a_j+a_k)^{-1}=\int_0^\infty e^{-a_j t}e^{-a_k t}\,dt$.
+These arguments do not require distinct eigenvalues.
+
+For each $i$, let $(v_i)_j=(a_j-a_i)B_{ji}$ and
+$G^{(i)}=(G_{a_i}(a_j,a_k))_{jk}$. By cyclic relabeling of $i,j,k$ in
+\eqref{eq:defect} and \eqref{eq:cyclic},
+\[
+ 10\bigl(M(A,B)-\Tr((AB)^3)\bigr)
+   =3\sum_i v_i^*(B\circ G^{(i)})v_i\ge0.
+\]
+Here $\circ$ denotes the entrywise product; it preserves positive
+semidefiniteness because the products of two Gram matrices' entries
+are the inner products of the corresponding tensor products of vectors.
+The quadratic-form identity uses $\overline{B_{ji}}=B_{ij}$.
+This proves \eqref{eq:power}, including singular $A,B$.
+
+\subsection{From trace powers to exponentials}
+For $X,Y$ positive definite and $p\ge1$ an integer,
+\begin{equation}\label{eq:dyadic}
+ \Tr\bigl((XY)^{2p}\bigr)\le \Tr\bigl((X^2Y^2)^p\bigr).
+\end{equation}
+Indeed, $YX$ is similar to the positive definite $X^{1/2}YX^{1/2}$.
+Take a unitary Schur triangularization $T$ of $YX$, with diagonal
+entries $\lambda_i>0$. Put $P=T^*T$. Then $P_{ii}\ge\lambda_i^2$.
+By diagonalizing $P$, each $P_{ii}$ is a convex combination of its
+eigenvalues, with the same weights giving $(P^p)_{ii}$ as the combination
+of their $p$th powers. Thus $\lambda_i^{2p}\le(P^p)_{ii}$ by convexity.
+Summing over $i$ and using cyclicity gives
+$\Tr((XY)^{2p})=\sum_i\lambda_i^{2p}\le\Tr((XY^2X)^p)=\Tr((X^2Y^2)^p)$.
+
+Taking $X=e^{H/2^{j+1}}$, $Y=e^{K/2^{j+1}}$, $p=3\cdot2^j$ in
+\eqref{eq:dyadic} shows that
+$\Tr((e^{H/2^j}e^{K/2^j})^{3\cdot2^j})$ decreases with $j$.
+By the Lie--Trotter product formula \cite{trotter} applied to $3H,3K$,
+its limit is $\Tr e^{3H+3K}$. The value at $j=0$ bounds the limit from
+above, and \eqref{eq:power} bounds that value by $M(e^H,e^K)$.
+In size zero, both sides of each inequality vanish.
+
+\section{Equality and neighboring counts}
+\begin{corollary}\label{cor:eq}
+Equality holds in \eqref{eq:power} if and only if $AB=BA$, and in
+\eqref{eq:exp} if and only if $HK=KH$.
+\end{corollary}
+\begin{proof}
+Write $b_j=B^{1/2}e_j$, so $B_{jk}=b_j^*b_k$, and fix an index $i$ with
+$x=a_i>0$. For each eigenvalue $r$ of $A$, set
+$u_r=(r-x)\sum_{j:a_j=r}B_{ji}b_j$. For this center the quadratic form in
+the defect is the sum
+\[
+ x\left\|\sum_r\frac{x+3r}{x+r}u_r\right\|^2
+ +8\int_0^\infty\left\|\sum_{r>0}\frac{r^2}{x+r}u_r e^{-rt}\right\|^2dt.
+\]
+This follows from \eqref{eq:cauchy}; at $r=0$ the Cauchy term extends
+continuously by zero. If $A$ is singular, apply the defect expansion first
+to $A+\epsilon I$. Each summand is nonnegative, and the displayed summand
+has a finite limit for $x>0$: in the expanded integral the scalar kernel
+$y^2z^2/((x+y)(x+z)(y+z))$ extends continuously by zero when $yz=0$.
+Thus equality forces the displayed sum to vanish for every $a_i>0$.
+
+The integrand is continuous; its vanishing and the linear independence of
+the exponentials with distinct positive rates give $u_r=0$ for $r>0$
+(multiply by the slowest exponential's reciprocal and let $t\to\infty$,
+then repeat). The rank-one term then forces $u_0=0$ if $0$ occurs.
+Since $b_i^*u_r=(r-x)\sum_{j:a_j=r}|B_{ji}|^2$, every entry between
+unequal eigenvalues vanishes: at least one of the two eigenvalues is
+positive, and $B$ is Hermitian. Hence $AB=BA$.
+In the exponential case, equality forces equality in \eqref{eq:power}
+for $A=e^H$, $B=e^K$. The two exponentials commute, hence so do their
+Hermitian logarithms. Conversely, commuting factors give equalities by
+multiplying the words.
+\end{proof}
+
+\begin{corollary}\label{cor:six}
+The lower bound $\Tr e^{nH+mK}\le A_{n,m}(e^H,e^K)$ holds for all
+nonnegative integer counts $n,m$ with $n+m\le6$ in every finite dimension,
+where $A_{n,m}$ is the mean trace of the corresponding words.
+\end{corollary}
+\begin{proof}
+H\"agele's Theorem 1(a) applies if $\min(n,m)\le2$, and otherwise the
+only possible pair is $(3,3)$.
+\end{proof}
+
+\begin{corollary}\label{cor:two}
+If $A,B$ are positive semidefinite and $A$ has at most two distinct
+eigenvalues, then for every integer $n\ge1$,
+\[
+ A_{n,3}(A,B)\ge\Tr\bigl((A^{n/3}B)^3\bigr).
+\]
+In particular the $(n,3)$ exponential lower bound holds if $H$ has at
+most two distinct eigenvalues, with no condition on the spectrum of $K$.
+\end{corollary}
+\begin{proof}
+In H\"agele's path expansion \cite[Eq. (4) and Lemma 4]{hagele}, group
+the three indices by the corresponding eigenspaces of $A$. The scalar
+defect is constant on each such triple of blocks and is nonnegative.
+For a single repeated block $P$, the aggregated weight is
+$\Tr(B_{PP}^3)\ge0$, writing $B_{PQ}$ for the block of $B$ with row space
+$P$ and column space $Q$. With two blocks and, up to cyclic rotation,
+pattern $P,P,Q$, the weight is $\Tr(B_{PP} B_{PQ}B_{PQ}^*)\ge0$, the
+trace of a product of two positive semidefinite operators on $P$.
+These are all patterns. H\"agele's Lemma 2 applied to $A=e^H,B=e^K$
+gives the exponential bound; exchanging the letters gives the $(3,n)$ version.
+\end{proof}
+
+The unrestricted $(4,3)$, $(3,4)$, $(4,4)$ and $(5,3)$ cases mentioned
+in H\"agele's \S7(ii)--(iii) are not covered by the cubic argument.
+
+The Lean declarations
+\href{https://github.com/the-omega-institute/trureturing/blob/ee3136ea14512eb56a1e169b81bde36d0604d782/D5/S3/Quantum/Analysis/RefinedBMV33.lean\#L148}{\texttt{RefinedBMV.E33\_all}}
+and
+\href{https://github.com/the-omega-institute/trureturing/blob/ee3136ea14512eb56a1e169b81bde36d0604d782/D5/S3/Quantum/Analysis/RefinedBMVLowerBound.lean\#L127}{\texttt{RefinedBMV.L33\_all}}
+prove \eqref{eq:power} and \eqref{eq:exp}, respectively. The identity
+\href{https://github.com/the-omega-institute/trureturing/blob/ee3136ea14512eb56a1e169b81bde36d0604d782/D5/S3/Quantum/Analysis/RefinedBMVWords.lean\#L46}{\texttt{RefinedBMV.wordMean\_eq\_enumerated}}
+identifies the word mean with the average over all twenty words. The
+dimension-four specializations are
+\href{https://github.com/the-omega-institute/trureturing/blob/ee3136ea14512eb56a1e169b81bde36d0604d782/D5/S3/Quantum/Analysis/RefinedBMV33.lean\#L171}{\texttt{RefinedBMV.E33}}
+and
+\href{https://github.com/the-omega-institute/trureturing/blob/ee3136ea14512eb56a1e169b81bde36d0604d782/D5/S3/Quantum/Analysis/RefinedBMVLowerBound.lean\#L145}{\texttt{RefinedBMV.L33}}.
+
+The cyclic identity and coefficient formulas are in
+the \href{https://github.com/the-omega-institute/trureturing/blob/ee3136ea14512eb56a1e169b81bde36d0604d782/D5/S3/Quantum/Analysis/RefinedBMVCoefficients.lean\#L78}{coefficient file},
+and the dyadic trace comparison is
+\href{https://github.com/the-omega-institute/trureturing/blob/ee3136ea14512eb56a1e169b81bde36d0604d782/D5/S3/Quantum/Analysis/RefinedBMVTracePower.lean\#L141}{\texttt{RefinedBMV.trace\_mul\_two\_pow\_le}}.
+Corollaries \ref{cor:eq}--\ref{cor:pinch} have written proofs.
+
+\begin{corollary}[Pinching: a special case of Dinh--Le--Vuong]\label{cor:pinch}
+For positive semidefinite $A,B$, write $E_A(B)=\sum_P PBP$, with $P$
+ranging over the spectral projections of $A$. Then
+$A_{n,3}(A,B)\ge A_{n,3}(A,E_A(B))$ for $n=3$, and for all $n\ge1$
+if $A$ has at most two distinct eigenvalues. At $n=3$, equality is
+equivalent to $AB=BA$.
+\end{corollary}
+\begin{proof}
+For these counts and spectra, the word mean is at least $\Tr(C^3)$,
+where $C=A^{n/6}BA^{n/6}$, by Theorem~\ref{thm:main} and
+Corollary~\ref{cor:two}. Choose an orthonormal basis diagonalizing
+$E_A(C)$ within the spectral blocks of $A$. In this basis its diagonal
+entries are those of $C$. Scalar Jensen's inequality for $s^3$ on
+$[0,\infty)$, applied to each diagonal entry using the eigenvalues of $C$,
+gives $\Tr(C^3)\ge\Tr(E_A(C)^3)$. Since $E_A(C)=A^{n/6}E_A(B)A^{n/6}$
+and $E_A(B)$ commutes with $A$, the last trace is the pinched word mean.
+For $n=3$, equality entails equality in \eqref{eq:power}, so
+Corollary~\ref{cor:eq} gives commutation, which also suffices.
+This gives a cubic proof of part of Dinh's Conjecture~5.1 \cite{dinh}.
+Dinh, Le and Vuong proved the pinching bound for all counts and gave its
+equality cases in \cite[Theorem~4.2]{dlv}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{hagele}
+D. H\"agele, \emph{On the lower bound of the refined Bessis--Moussa--Villani
+conjecture: proof of the cases $S_{6,3}$ and $S_{7,3}$ for $3\times3$ matrices},
+arXiv:2611.00129v1 (2026), \url{https://arxiv.org/abs/2611.00129v1}.
+\bibitem{oqp}
+D. H\"agele (communicated by R. F. Werner), \emph{Refinement of the
+Bessis--Moussa--Villani conjecture}, Open Quantum Problems, Problem 40,
+\url{https://oqp.iqoqi.oeaw.ac.at/refinement-of-the-bessis-moussa-villani-conjecture}.
+\bibitem{dinh}
+T. H. Dinh, \emph{On the failure of the upper bound in the refined BMV
+conjecture and a pinching correction}, arXiv:2605.17782v1 (2026),
+\url{https://arxiv.org/abs/2605.17782v1}.
+\bibitem{dlv}
+T. H. Dinh, C. T. Le and T. D. Vuong, \emph{Positive planar measures for
+spectral pinching and the corrected BMV conjecture}, arXiv:2610.31851v1
+(2026), \url{https://arxiv.org/abs/2610.31851v1}.
+\bibitem{trotter}
+H. F. Trotter, \emph{On the product of semi-groups of operators},
+Proc. Amer. Math. Soc. \textbf{10} (1959), 545--551,
+\url{https://doi.org/10.1090/S0002-9939-1959-0108732-6}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative
+Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
