@@ -31,6 +31,7 @@
     "concept_doi": null,
     "current_version": 2,
     "doi": null,
+    "kind": "note",
     "lean_source": {
       "revision": "ee3136ea14512eb56a1e169b81bde36d0604d782",
       "url": "https://github.com/the-omega-institute/trureturing/blob/ee3136ea14512eb56a1e169b81bde36d0604d782/D5/S3/Quantum/Analysis/RefinedBMVLowerBound.lean#L127"
@@ -55,10 +56,12 @@
     "title": "Hägele’s (3,3) refined BMV lower bound in all dimensions",
     "versions": [
       {
+        "changelog": null,
         "previous_version": null,
         "published_on": "2026-11-27T11:31:41.366668286Z",
         "revision": "2",
-        "version": 2
+        "version": 2,
+        "version_label": null
       }
     ],
     "work": "hagele-2026-refined-bmv-33-all-dimensions"
