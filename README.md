@@ -5,13 +5,15 @@
 We extend Hägele’s three-dimensional theorem to answer the (3,3) question in his preprint of 29 October 2026, arXiv:2611.00129v1, Eq. (1), p. 2, and §7(iii), p. 8: the mean trace of the twenty words with three letters exp(H) and three letters exp(K) is at least Tr exp(3H+3K) for complex Hermitian matrices H,K of any common finite size. A rank-one and Cauchy-kernel decomposition proves the stronger trace-power bound and shows that equality in either bound requires commutation.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24578015](https://doi.org/10.5281/zenodo.24578015)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24578014](https://doi.org/10.5281/zenodo.24578014)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [hagele-2026-refined-bmv-33-all-dimensions](https://mathesis-omega-research.apps.chrono-ai.fun/papers/hagele-2026-refined-bmv-33-all-dimensions?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Hägele’s (3,3) refined BMV lower bound in all dimensions. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/hagele-2026-refined-bmv-33-all-dimensions?version=2
+Haobo Ma, Wenlin Zhang (2026). Hägele’s (3,3) refined BMV lower bound in all dimensions. Mathesis, version 2. https://doi.org/10.5281/zenodo.24578015
 
 ## Statement progress
 

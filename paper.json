@@ -28,9 +28,9 @@
         "name": "Wenlin Zhang"
       }
     ],
-    "concept_doi": null,
+    "concept_doi": "10.5281/zenodo.24578014",
     "current_version": 2,
-    "doi": null,
+    "doi": "10.5281/zenodo.24578015",
     "kind": "note",
     "lean_source": {
       "revision": "ee3136ea14512eb56a1e169b81bde36d0604d782",
@@ -47,7 +47,7 @@
     "publication": "public",
     "published_on": "2026-11-27T11:31:41.366668286Z",
     "record": "hagele-2026-refined-bmv-33-all-dimensions",
-    "repository_name": "hagele-2026-refined-bmv-33-all-dimensions",
+    "repository_name": "10.5281-zenodo.24578014-hagele-s-3-3-refined-bmv-lower-bound-in-all-dimensions",
     "source": {
       "bytes": 9239,
       "sha256": "ffcaf4a7c2bf32e79928cf0e3f524e0183cb16af1fb43c77616eb815be8a8596",

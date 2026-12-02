@@ -1,9 +1,9 @@
 {
-  "doi": null,
+  "doi": "10.5281/zenodo.24578015",
   "reading": {},
-  "repository_url": "https://github.com/mathesis-papers/hagele-2026-refined-bmv-33-all-dimensions",
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.24578014-hagele-s-3-3-refined-bmv-lower-bound-in-all-dimensions",
   "schema": "mathesis.materials.v1",
-  "site_url": "https://papers.trureturing.org/hagele-2026-refined-bmv-33-all-dimensions/",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.24578014-hagele-s-3-3-refined-bmv-lower-bound-in-all-dimensions/",
   "slides": [],
   "version": 2,
   "visualizations": [],
